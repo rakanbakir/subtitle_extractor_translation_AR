@@ -82,6 +82,7 @@ def translate_srt(input_file, output_file):
                 print(f"Processed {len(translated_blocks)}/{total_groups} groups...")
     
     # Sort the blocks by the number in the block to maintain order
+    translated_blocks = [b for b in translated_blocks if b.strip() and b.split('\n')[0].strip()]
     translated_blocks.sort(key=lambda x: int(x.split('\n')[0]))
     
     # Write to output
